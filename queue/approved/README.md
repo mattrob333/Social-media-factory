@@ -10,30 +10,8 @@ review. Move posts you approve to a Metricool schedule, or edit and re-save.
 3. When ready, tell the loop to schedule via Metricool
 4. Mark as `[x] reviewed` in the calendar below
 
-## July 2026 — Content Calendar
+## Content Calendar
 
-| Date | Platform | Type | Source | Status |
-|------|----------|------|--------|--------|
-| **Mon Jun 30** | X | Single | Chamath 8090 remix | [ ] review |
-| **Tue Jul 1** | LinkedIn | Post | Agent-native orgs + governance | [ ] review |
-| **Wed Jul 2** | X | Thread | The 20 theses — "harness over model" | [ ] review |
-| **Thu Jul 3** | X | Single | Aviation lens — checklists beat genius | [ ] review |
-| **Mon Jul 7** | X | Single | thdxr/OpenCode + harness thesis | [ ] review |
-| **Tue Jul 8** | LinkedIn | Post | Gregory Isenberg — agent-native companies | [ ] review |
-| **Wed Jul 9** | X | Thread | Cody Schneider — AI media companies remix | [ ] review |
-| **Thu Jul 10** | X | Single | Pricing — Time Compression Multiple | [ ] review |
-| **Mon Jul 14** | X | Thread | Forward-deployed — the deck vs the desk | [ ] review |
-| **Tue Jul 15** | LinkedIn | Post | AI governance — "who approved this?" | [ ] review |
-| **Wed Jul 16** | X | Single | Baseball lens — small sample size | [ ] review |
-| **Thu Jul 17** | X | Single | jxnlco loops / automation | [ ] review |
-| **Mon Jul 21** | X | Thread | Ryan Carson $30k/month — time compression | [ ] review |
-| **Tue Jul 22** | LinkedIn | Post | "Your AI consultant should be in your building" | [ ] review |
-| **Wed Jul 23** | X | Single | Zephyr — "anyone can build" disagree | [ ] review |
-| **Thu Jul 24** | X | Single | omarsar0 — System-1 vs System-2 LLMs | [ ] review |
-| **Mon Jul 28** | X | Thread | AI agent gold rush = RPA in a hoodie | [ ] review |
-| **Tue Jul 29** | LinkedIn | Post | "The deliverable was never the report" | [ ] review |
-| **Wed Jul 30** | X | Single | Cron jobs — most underrated AI tool | [ ] review |
-| **Thu Jul 31** | X | Thread | NHI — every agent is a non-human identity | [ ] review |
+Empty after the 2026-08-15 purge. The previous July 2026 calendar (Jun 30–Jul 31) was older than one week (cutoff 2026-08-08) and was removed with the matching `week-*.md` / `today-jun30.md` files.
 
-**Totals:** 22 posts — 7 X threads, 10 X singles, 5 LinkedIn posts
-**Cadence:** Mon-Thu, ~1 post/day, off Fri-Sun
+New approved posts go here as they clear Telegram review.
