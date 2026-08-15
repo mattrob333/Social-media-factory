@@ -13,8 +13,12 @@ content from the same source video twice.
 history/
 ├── 2026-06.md    ← June 2026 post log
 ├── 2026-07.md    ← July 2026 post log
-└── processed.yaml ← source videos already processed (prevents duplicates)
+└── processed.yaml ← source items already processed (prevents duplicates)
 ```
+
+`processed.yaml` keeps its schema but is reset whenever the factory is
+cleared to a 48-hour window (see `FRESHNESS.md`). Old May/June/July IDs
+are not live inventory.
 
 ## Post log format
 

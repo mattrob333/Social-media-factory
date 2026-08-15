@@ -14,6 +14,22 @@ Telegram approval before anything goes to Metricool.
 **Nothing auto-posts. Ever.** Human-in-the-loop via Telegram is permanent
 policy (see `voice.md` Section 9 — Auto-post: OFF).
 
+## Freshness (48 hours)
+
+The factory is not a backlog. **Publishing window is 48 hours.** Source
+items and queue ideas older than `now minus 48 hours` are dropped or
+deleted — they do not sit around for a later week. Undated idea files
+are treated as stale.
+
+`./ingest-tick.sh` is the real ingest (not the old July stub). It reads
+the existing YAML configs, applies the 48-hour cutoff, writes quote-length
+excerpts + links to `ingest/fresh/YYYY-MM-DD/`, and prints kept vs
+dropped-for-age. It does not invent posts or Matt facts.
+
+See [`FRESHNESS.md`](FRESHNESS.md) for the full rule. Run
+`./ingest-tick.sh --help` or `./ingest-tick.sh --dry-run` to see the
+cutoff.
+
 ## How to Use
 
 1. **Add sources** → [`channels.yaml`](channels.yaml) (YouTube), [`x-accounts.yaml`](x-accounts.yaml) (X follows), [`bookmarks.yaml`](bookmarks.yaml) (X bookmarks), [`github-trending.yaml`](github-trending.yaml) (repo scan)
@@ -90,6 +106,8 @@ of each. Summary:
 
 ```
 ├── README.md
+├── FRESHNESS.md          ← 48-hour publishing window (older ideas are deleted)
+├── ingest-tick.sh         ← 48h freshness ingest (YouTube + GitHub + X-if-authed)
 ├── channels.yaml         ← 17 YouTube channels
 ├── x-accounts.yaml        ← 32 X accounts to monitor
 ├── bookmarks.yaml         ← X bookmark mining config (bookmark-miner skill)
@@ -103,8 +121,11 @@ of each. Summary:
 ├── templates/             ← X thread, LinkedIn post, newsletter formats
 ├── references/
 │   └── grader-prompt.md   ← the anti-AI-slop grader sub-agent prompt
+├── scripts/
+│   └── ingest_fresh.py    ← freshness gate + scrape runner used by ingest-tick.sh
+├── ingest/fresh/          ← daily excerpt+link output (not a post backlog)
 ├── queue/
-│   ├── inbox/             ← raw ingested items
+│   ├── inbox/             ← raw ingested items (must still be inside 48h)
 │   ├── scored/            ← scored + bucketed items
 │   ├── timely/             ← fast-lane, same-day news-jack items
 │   ├── drafts/             ← generated posts, pre-grading
@@ -124,4 +145,5 @@ of each. Summary:
 - [Grader prompt](references/grader-prompt.md)
 - [Posting schedule](schedule.yaml)
 - [SaaS idea backlog](saas-ideas.md)
+- [48-hour freshness rule](FRESHNESS.md)
 - Related skill: `content-strategy/bookmark-miner` (Hermes skill — full loop spec, classification buckets, monetization decisions)
