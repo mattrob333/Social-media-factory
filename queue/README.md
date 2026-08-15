@@ -4,6 +4,9 @@ Drop content files in this directory and the loop will post them first before
 generating anything new. Use this when you have a specific post you want to
 go out.
 
+Ideas older than 48 hours are dead inventory, not a backlog. See
+[`FRESHNESS.md`](../FRESHNESS.md).
+
 ## How It Works
 
 1. Write your post in a `.md` file

@@ -609,8 +609,9 @@ def write_ingest_output(repo_root: Path, now: datetime, cutoff: datetime, kept: 
             ]
         )
         (items_dir / filename).write_text(body, encoding="utf-8")
+        safe_source = item.source_name.replace("|", "/")
         index_rows.append(
-            f"| {item.source_type} | {item.source_name} | {published} | [link]({item.url}) | {snippet.replace('|', '/')} |"
+            f"| {item.source_type} | {safe_source} | {published} | [link]({item.url}) | {snippet.replace('|', '/')} |"
         )
 
     index = [
