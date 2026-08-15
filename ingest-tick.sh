@@ -1,19 +1,23 @@
-#!/bin/bash
-# Social Media Factory Daily Ingest Loop — Thu Jul 23, 2026
-echo "=== SMF Daily Ingest: Thu 2026-07-23 ==="
-echo ""
-echo "== SCHEDULE =="
-echo "thursday: saas-idea-of-the-week, bookmark-spotlight"
-echo "timely: 2 items (openai-hf-breach)"
-echo ""
+#!/usr/bin/env bash
+# Social Media Factory — 48-hour freshness ingest
+#
+# CUTOFF RULE
+#   cutoff = now (UTC) minus 48 hours
+#   Source items older than that cutoff are dropped-for-age.
+#   Items with no date are treated as stale and dropped.
+#   Queue idea files follow the same window: older than 48h is deleted,
+#   not kept as a backlog. Folder README.md files are never deleted.
+#
+# This replaces the July 23, 2026 stub that only echoed Windows paths.
+# It reads the existing YAML configs. It does not add watchlist handles
+# and it does not invent posts or Matt facts.
+#
+# Usage:
+#   ./ingest-tick.sh --help
+#   ./ingest-tick.sh --dry-run
+#   ./ingest-tick.sh
 
-echo "Pending graded items (19 total, latest 6):"
-ls -1t /c/Users/mrobe/projects/Social-media-factory/queue/graded/ | head -6
+set -euo pipefail
 
-echo ""
-echo "Stuck drafts (14 total):"
-ls -1 /c/Users/mrobe/projects/Social-media-factory/queue/drafts/
-
-echo ""
-echo "Timely items pending:"
-ls -1 /c/Users/mrobe/projects/Social-media-factory/queue/timely/
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$ROOT/scripts/ingest_fresh.py" "$@"
